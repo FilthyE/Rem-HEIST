@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REM HEIST · Connect to RemNote</title>
+<link rel="icon" href="./logo.svg">
+<style>
+*{box-sizing:border-box}
+body{background:#0f0e1b;color:#f9f9ff;font:16px/1.55 system-ui, sans-serif;margin:0}
+main{max-width:640px;margin:6vh auto;padding:22px}section{border:1px solid #3f3d52;background:#1a1929;border-radius:16px;padding:clamp(14px,4vw,27px)}
+img{width:39px;vertical-align:middle} header{font:italic 900 24px Arial;letter-spacing:-1px}em,.ok{color:#cbfa72}
+h1{margin:20px 0 0;font-size:27px;letter-spacing:-.6px}
+#test{color:#ffcb83;font-size:15px;margin-top:6px}#test.ok{color:#cbfa72}
+p{color:#c6c1df}b{color:white}ol{padding-left:22px}li{margin:14px 0}
+div{display:flex;gap:5px;flex-wrap:wrap;margin:9px 0}
+input,button{background:#0e0e1b;color:white;border-radius:8px;padding:12px;border:1px solid #41405a;font:15px system-ui}
+input{min-width:150px;flex:auto}button{cursor:pointer;color:#141420;font-weight:700;background:#d1ff69}
+button[disabled]{opacity:.45}a{color:#cfbeff}
+</style></head>
+<body><main><header><img src="logo.svg" alt=""> REM <em>HEIST</em></header>
+<h1>Connect to RemNote</h1><p id="test" role="status">Checking the plugin files…</p>
+<section><ol>
+<li>In RemNote, open <b>Settings → Plugins → Build → Develop from localhost</b>.</li>
+<li>Paste this address and choose <b>Develop</b>.
+<div><input id="url" aria-label="Plugin address" value="http://localhost:8091" readonly><button disabled id="copy">Copy address</button></div></li>
+<li>Start reviewing an existing deck. Select <b>Start house</b> beneath the flashcard. For a choice of houses and gear, select <b>Hideout</b> or open the REM HEIST sidebar.</li></ol>
+<p>Answer and rate cards as usual. The game uses RemNote’s ratings.</p></section>
+<p>Keep the launcher window open while you study. You can close this page. Next time, run the launcher before opening RemNote.</p>
+<a href="manifest.json">Check the manifest</a>
+<script>
+const out=document.getElementById('test'),btn=document.getElementById('copy'),url=document.getElementById('url')
+async function check(){
+ try{
+  const m=await (await fetch('./manifest.json',{cache:'no-store'})).json()
+  if(m.id!=='rem-heist-nightshift')throw Error('plugin')
+  for(const name of ['index','progress','hideout']){
+   let r=await fetch('./'+name+'-sandbox.js',{method:'HEAD',cache:'no-store'})
+   if(!r.ok)throw Error(name)
+  }
+  out.className='ok'
+  out.textContent='✓ Local plugin files are ready. Finish setup inside RemNote.'
+  btn.disabled=false
+ }catch{out.textContent='Setup files unavailable. Extract the whole ZIP and reopen Start-REM-HEIST.cmd.'}
+}
+check()
+btn.addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(url.value);btn.textContent='Copied'}
+ catch{url.focus();url.select();btn.textContent='Press Ctrl+C'}
+})
+</script></main></body></html>

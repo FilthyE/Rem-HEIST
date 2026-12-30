@@ -1,0 +1,23 @@
+{
+  "manifestVersion": 1,
+  "id": "rem-heist-nightshift",
+  "name": "REM HEIST",
+  "repoUrl": "http://localhost:8091/",
+  "author": "REM HEIST",
+  "description": "Review your regular RemNote cards. Track loot below the answer choices and manage jobs in the right sidebar.",
+  "version": {
+    "major": 2,
+    "minor": 1,
+    "patch": 0
+  },
+  "theme": [],
+  "unlisted": true,
+  "enableOnMobile": false,
+  "requestNative": false,
+  "requiredScopes": [
+    {
+      "type": "All",
+      "level": "Read"
+    }
+  ]
+}
