@@ -1,4 +1,4 @@
-# REM HEIST for RemNote · 2.1.0
+# REM HEIST for RemNote · 1.0.0
 
 Scroll inside the sidebar with your wheel or trackpad. The two arrows next to Gadgets and Permanent also move the list. Click the sidebar background to use Page Up, Page Down, Home or End.
 
