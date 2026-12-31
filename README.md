@@ -1,81 +1,274 @@
-# REM HEIST for RemNote · 1.0.0
+<div align="center">
 
-Scroll inside the sidebar with your wheel or trackpad. The two arrows next to Gadgets and Permanent also move the list. Click the sidebar background to use Page Up, Page Down, Home or End.
+<img src="app/plugin/logo.svg" width="110" alt="REM HEIST">
 
-Use your existing exam decks. The game goes below your flashcards and in the right sidebar. There is no separate deck to fill in.
+# REM HEIST
 
-## First time on Windows
+### Every flashcard is a step closer to the perfect heist.
 
-1. If another copy of the REM HEIST launcher is running, close its terminal. Extract the entire new ZIP into its own folder. Keep **Start-REM-HEIST.cmd** next to the **app** folder.
-2. Run **Start-REM-HEIST.cmd**. Leave its terminal open while you study. It uses Node.js if available or the Windows PowerShell included with Windows. The first launch opens a local setup check.
-3. In RemNote, open **Settings → Plugins → Build → Develop from localhost**. Enter **http://localhost:8091** and choose **Develop**. If you already use REM HEIST on this port, reload RemNote after starting the updated launcher. The game ID and save key are unchanged.
-4. Open **Practice Test** in RemNote. Study any of your HESI, Mosby or ARRT flashcards in the normal review queue.
-5. Click **Start house** below the answer choices for a quick start. To pick a different house or buy gear, click **Hideout** or use **Open REM HEIST** in the command palette.
+![Version](https://img.shields.io/badge/Version-1.0.0-B6FF46)
+![Platform](https://img.shields.io/badge/Platform-RemNote-7856FF)
+![Difficulty](https://img.shields.io/badge/Difficulty-Hard-FF4545)
+![Price](https://img.shields.io/badge/Price-Free-35C875)
 
-## Each study session
+**Study. Steal. Upgrade. Prestige.**
 
-Start the launcher before starting RemNote. Use one active RemNote session at a time. Close the terminal when you are done. Review progress saves through RemNote. The plugin has no timer, movement keys or extra answer buttons. It leaves your scheduling and note contents alone.
+</div>
 
-**Check it works.** Start a house. Reveal the answer, then rate one card. Your first successful review should reduce the number left by one. The card counter shows all ratings received, including those at the hideout. After a sale or capture the game returns to the hideout. You can immediately start the next house under the next card.
+---
 
-**If a manifest fails to load**, open [the local setup check](http://localhost:8091/setup.html) on the same computer. If it cannot load, make sure the ZIP was extracted, only one launcher is running, and its window is still open. This build uses 8091, not the example port 8080. Allow local network access for RemNote if the browser requests it. If the check succeeds, enter the base address above in the Develop dialog and reload RemNote.
+## 🎮 About the Game
 
-**If you only see the other game**, check the REM HEIST tab in the right sidebar. If you want a single game under the card, you can disable the other game in RemNote's plugin settings. The launcher makes no changes to existing plugins.
+REM HEIST is a progression-based heist simulator built directly into RemNote.
 
-The [RemNote local setup guide](https://plugins.remnote.com/in-depth-tutorial/setup) covers the Build menu. This is a local developer plugin. The optional separate practice website has a different save and cannot operate your RemNote review queue.
+Start as a rookie with empty pockets and work your way through increasingly dangerous districts. Steal valuable items, purchase powerful gadgets, complete missions and build your criminal empire while studying your own flashcards.
 
-## Updating to 2.1
+Every correct answer brings you closer to escaping with your loot. Every mistake brings you closer to getting caught.
 
-The sidebar adapts to the available height. Open Gear to see eight gadgets and eight permanent upgrades. Select an item name to expand its description and compare all four stages. Ghost Mask starts at level 1 for $180. Base quest rewards increased by 10%, rounded to the nearest dollar.
+How far can you make it?
 
-The first load backs up your 2.0 save in plugin storage. Purchased stages of retired gear get a one-time refund at full list price because old saves did not track discounts. Free starting stages have no cash value. Your remaining gear and character progress carry over.
+---
 
-## Earlier versions
+## 🏠 How to Play
 
-Close any older launcher and RemNote before switching. Do not uninstall the plugin or clear plugin data. Use the launcher in this extracted folder, then reopen RemNote. Look for four hearts and the next job's payout under an easy card.
+1. Choose a house to rob.
+2. Equip your gadgets.
+3. Answer your flashcards correctly to collect loot.
+4. Avoid getting caught.
+5. Complete the heist and receive your cut.
+6. Return to your hideout and purchase upgrades.
 
-On activation the game stores a backup of the old 1.x character in plugin storage and converts progress to the new rules. Level and points toward the next level carry over within the new caps. Districts map by position. Gear maps to the new equivalents, with Smoke at IV and Broker converted to Negotiator III. The previous automatic increase in share from completed houses is replaced by the Negotiator stages. The old Rig lasts until your next prestige.
+There are no timers or movement controls. Everything happens while you study.
 
-## Play
+### 🚨 Alert System
 
-A job has no deadline. Rate a card Hard, Good or Easy to earn XP and advance. Again breaks your streak and perfect run even when protected. Skips, reveals and idle hideout reviews earn nothing. Only RemNote ratings received through the normal queue are counted. At zero hearts, lose unprotected loot. Your stored XP stays. The final item sells the haul and pays 3 extra XP.
+| Status | Hearts |
+|---|---|
+| Undetected | ❤️❤️❤️❤️ |
+| Suspicious | ❤️❤️❤️ |
+| Noticed | ❤️❤️ |
+| Police Called | ❤️ |
+| Caught | 💀 |
 
-Each pair of districts starts with fewer hearts, down to a minimum of one. Unprotected misses count against the entire house. A last-heart clear after taking damage pays 10% extra. A one-heart house starts at the minimum and cannot earn this bonus. A perfect house earns 5% to 35% extra depending on Perfectionist.
+Getting caught means losing your unprotected loot. Your earned XP stays.
 
-| District | Level | Base price | Hearts | Cards before gear |
-| --- | ---: | ---: | ---: | ---: |
-| Trailer Park | 1 | Free | 4 | 10–18 |
-| Suburbs | 26 | $1,500 | 4 | 18–25 |
-| Wealthy Hills | 51 | $5,000 | 3 | 25–35 |
-| Mansions | 76 | $15,000 | 3 | 35–45 |
-| Luxury Estates | 101 | $30,000 | 2 | 45–55 |
-| Celebrity Homes | 126 | $60,000 | 2 | 55–65 |
-| Private Islands | 151 | $100,000 | 1 | 65–75 |
-| Billionaire Row | 176 | $175,000 | 1 | 75–90 |
-| Royal Estates | 201 | $300,000 | 1 | 90–110 |
-| Black Vault | 251 | $500,000 | 1 | 110–140 |
-| Phantom District | 301 | $1,000,000 | 1 | 140–175 |
-| Sovereign City | 401 | $2,500,000 | 1 | 175–220 |
-| Underground Empire | 501 | $5,000,000 | 1 | 220–260 |
+Higher-level districts give you fewer chances to make mistakes.
 
-## Gear
+---
 
-Gadgets recharge on each job. Two slots are available at the beginning. Ghost Mask blocks early mistakes. Jammer triggers on the police call, or before capture on a one-heart job. Sixth Sense and Second Chance act after these. Charges are shown under the card. Silent Headset uses consecutive correct answers within the same job.
+## 🗺️ Districts
 
-The shop automatically equips a new gadget if there is room, except High Roller. High Roller costs 5% of your current bank on capture or abandonment, even with Smoke. Insurance and Smoke recover part of your share of bagged loot. Quitting forfeits all loot. Prices, XP and payouts use game currency only.
+Unlock increasingly difficult locations by leveling up and purchasing access.
 
-Gear → Permanent is always active. Negotiator raises your share from 20% to 22%, 25% and 30%. Fast Learner raises XP by 0%, 10%, 20% and 35%. Fractional XP carries forward. Momentum pays every 10 consecutive correct ratings on jobs, including across successful houses. All eight permanent skills survive prestige.
+| District | Level | Entry Price | Hearts |
+|---|---:|---:|---|
+| Trailer Park | 1 | Free | ❤️❤️❤️❤️ |
+| Suburbs | 26 | $1,500 | ❤️❤️❤️❤️ |
+| Wealthy Hills | 51 | $5,000 | ❤️❤️❤️ |
+| Mansions | 76 | $15,000 | ❤️❤️❤️ |
+| Luxury Estates | 101 | $30,000 | ❤️❤️ |
+| Celebrity Homes | 126 | $60,000 | ❤️❤️ |
+| Private Islands | 151 | $100,000 | ❤️ |
+| Billionaire Row | 176 | $175,000 | ❤️ |
+| Royal Estates | 201 | $300,000 | ❤️ |
+| Black Vault | 251 | $500,000 | ❤️ |
+| Phantom District | 301 | $1,000,000 | ❤️ |
+| Sovereign City | 401 | $2,500,000 | ❤️ |
+| Underground Empire | 501 | $5,000,000 | ❤️ |
 
-## Quests and prestige
+The most difficult houses can require up to 260 correct flashcards before equipment bonuses.
 
-Claim district, daily, weekly and lifetime rewards from Quests. Use the drop-down to choose a group. Daily and weekly rewards must be claimed before local midnight and Monday respectively. Job progress does not expire.
+---
 
-At level 100, 200 and 300 the level cap stops XP until you choose Prestige. Each reset grants 3 tokens, starts you at level 1 and resets district passes, district quests, cash and gadgets except for upgrades that explicitly protect them. Keep permanent skills, lifetime totals, collectibles, tokens and special abilities. Prestige 1 unlocks slot 3. Prestige 2 unlocks slot 4. Prestige 3 lifts the level limit. From there, optional prestige milestones are 500, 750, 1000 and every 250 levels after that.
+## 💎 Loot System
 
-In 12 seeded runs at 90% accuracy, a typical first prestige was about 4,533 active ratings. The simulation bought gear and skills, claimed available rewards and used the highest open district. Your pace depends on your strategy and accuracy.
+Discover increasingly valuable items across six rarity tiers.
 
-## Source and verification
+| Rarity | Value Multiplier |
+|---|---:|
+| ⚪ Common | 1× |
+| 🟢 Uncommon | 1.5× |
+| 🔵 Rare | 2.5× |
+| 🟣 Epic | 5× |
+| 🟠 Legendary | 10× |
+| 🔴 Mythic | 25× |
 
-The **app/plugin** folder is prebuilt. RemNote saves the game using plugin storage. The plugin uses read access for rating information and does not edit your notes or scheduling. Setup uses the standard RemNote plugin SDK.
+Collect everything from wallets and jewelry to rare artifacts and priceless treasures.
 
-For development with Node.js, run `npm ci` and `npm run build` from **app**. Run `npm test` for mechanics and event handling, `node qa/pace.mjs` for the balance simulation, and `node qa/local.cjs` with port 8091 free to test local serving. The optional browser tests in `qa/integration.cjs` use Playwright and a Chromium executable supplied through `CHROMIUM_PATH`. The integration test simulates RemNote's host in a browser. Third-party notices are in **plugin/NOTICES.txt**.
+---
+
+## 🎒 Gadgets
+
+Choose your equipment carefully before every heist.
+
+Each gadget features four upgrade stages and recharges at the beginning of a new house.
+
+| Gadget | Ability |
+|---|---|
+| 👻 Ghost Mask | Protects you from your first mistakes. |
+| 📡 Signal Jammer | Intercepts police calls. |
+| 💨 Smoke Bomb | Escape with a percentage of your loot when caught. |
+| 🧤 Master Gloves | Reduces the number of required flashcards. |
+| 🪙 Lucky Coin | Grants a chance to duplicate loot. |
+| 🎧 Silent Headset | Restores hearts through correct answer streaks. |
+| ⌚ Tactical Watch | Earns additional XP for collected items. |
+| 🎲 High Roller | Increases payouts while risking banked cash. |
+
+You begin with two equipment slots. Additional slots become available through prestige and special upgrades.
+
+---
+
+## 📈 Permanent Upgrades
+
+Invest your earnings into permanent abilities that survive prestige.
+
+| Upgrade | Stage I | Stage II | Stage III | Stage IV |
+|---|---:|---:|---:|---:|
+| Professional Negotiator | 20% | 22% | 25% | 30% |
+| Fast Learner | 0% | 10% | 20% | 35% |
+| Fortune Hunter | 2% | 5% | 10% | 15% |
+| Appraiser | 0% | 5% | 10% | 20% |
+| Insurance | 0% | 5% | 10% | 20% |
+| Perfectionist | 5% | 10% | 20% | 35% |
+| Momentum | 2 XP | 4 XP | 6 XP | 10 XP |
+| Offshore Account | 0% | 5% | 10% | 15% |
+
+### Upgrade Abilities
+
+- **Professional Negotiator** — Increase your cut from every successful heist.
+- **Fast Learner** — Earn additional XP from correct answers.
+- **Fortune Hunter** — Increase your chance of finding higher-rarity loot.
+- **Appraiser** — Increase the selling value of stolen items.
+- **Insurance** — Recover part of your earnings when caught.
+- **Perfectionist** — Earn bonus cash for flawless heists.
+- **Momentum** — Receive bonus XP every 10 consecutive correct answers.
+- **Offshore Account** — Protect a percentage of your money during prestige.
+
+---
+
+## 📋 Quests & Missions
+
+Complete challenges to earn additional rewards.
+
+- 📅 Daily Quests
+- 📆 Weekly Quests
+- 🏘️ District Missions
+- 🏆 Lifetime Achievements
+
+Build streaks, complete perfect heists, collect rare items and conquer new districts.
+
+---
+
+## 👑 Prestige System
+
+Reach the level cap and sacrifice your current progress to unlock greater potential.
+
+| Prestige | Required Level | Reward |
+|---|---:|---|
+| P0 · Rookie | 1 | Starting rank |
+| P1 · Professional | 100 | Third gadget slot |
+| P2 · Mastermind | 200 | Fourth gadget slot |
+| P3 · Kingpin | 300 | Unlimited leveling |
+| P4 · Legend | 500 | Prestige tokens |
+| P5 · Phantom | 750 | Prestige tokens |
+| P6 · Untouchable | 1,000 | Prestige tokens |
+
+Every prestige awards **3 special tokens**.
+
+### What You Keep
+
+- Permanent upgrades
+- Prestige tokens
+- Special abilities
+- Lifetime statistics
+- Collectibles
+
+### What Resets
+
+- Player level
+- Unprotected money
+- Unprotected gadgets
+- District access
+- District missions
+
+---
+
+## ⭐ Special Prestige Abilities
+
+Spend prestige tokens to unlock powerful abilities.
+
+| Ability | Effect |
+|---|---|
+| Second Chance | Survive a fatal mistake once per house. |
+| Black Market | Increase your pay cut by 5 percentage points. |
+| Fast Track | Earn 15% additional base XP. |
+| Hidden Pocket | Keep 25% of your money after prestige. |
+| Sixth Sense | Block an additional mistake. |
+| Master Thief | Gain an extra 10% chance to duplicate loot. |
+| Golden Touch | Double the value of Rare or better items. |
+| Inside Connection | Receive a 15% district discount. |
+| Smuggler | Unlock an additional gadget slot. |
+| Immortal | Keep your first equipped Stage IV gadget after prestige. |
+
+---
+
+## 📚 RemNote Integration
+
+REM HEIST runs directly inside your existing study sessions.
+
+- Integrated flashcard progress display
+- Interactive hideout sidebar
+- Automatic progress saving
+- Automatic loot collection
+- Existing flashcard compatibility
+- No additional decks required
+- No time limits
+- No changes to your flashcard scheduling
+
+Study any subject, any deck, at your own pace.
+
+---
+
+## 🛠️ Installation
+
+### Windows
+
+1. Download the repository using **Code → Download ZIP**.
+2. Extract the entire ZIP folder.
+3. Run `Start-REM-HEIST.cmd`.
+4. Open RemNote.
+5. Navigate to **Settings → Plugins → Build**.
+6. Select **Develop from localhost**.
+7. Enter `http://localhost:8091`.
+8. Click **Develop**.
+9. Start reviewing your flashcards.
+
+Keep the launcher running during your study session.
+
+---
+
+## 🏆 The Challenge
+
+Can you reach level 100?
+
+Can you complete a one-heart heist?
+
+Can you collect a Mythic item?
+
+Can you unlock the Underground Empire?
+
+Can you become Untouchable?
+
+---
+
+<div align="center">
+
+## REM HEIST
+
+**The more you learn, the more you earn.**
+
+Created by [FilthyE](https://github.com/FilthyE)
+
+Built for RemNote.
+
+</div>
